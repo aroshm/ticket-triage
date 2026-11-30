@@ -338,7 +338,7 @@
     "needs_human": true,
     "split": "dev",
     "tags": [],
-    "notes": "Order is still processing after 9 days and customer didn't get an tracking number. Making this high because customer has paid but didn't get tracking update."
+    "notes": "Still processing after 9 days against a stated 3 to 5, with no tracking number: a shipping delay, so high. The order has not shipped in the stated time, so the stuck order trigger applies: needs_human."
   },
   {
     "ticket_id": "DEV-32",
@@ -355,12 +355,12 @@
     "ticket_id": "DEV-33",
     "ticket_text": "Two things. I paid 64.50 for the headphones but the page said 54.50. And the menu on my phone overlaps the banner at the top so I can't tap the first link.",
     "category": "billing_and_refund",
-    "urgency": "high",
+    "urgency": "critical",
     "sentiment": "neutral",
     "needs_human": false,
     "split": "dev",
     "tags": ["multi_issue"],
-    "notes": "Customer was charged a wrong amount than what page says, on the mobile there is an overlap UI bug as well. Making this ticket high priority and need human true and category billing and refund since the most priority task is to resolve billing issue."
+    "notes": "Two independent issues: a wrong amount charged and an overlapping menu on mobile. Billing outranks the menu bug, so billing_and_refund. Wrong amount charged is critical, the highest urgency of the two. No needs_human trigger applies."
   },
   {
     "ticket_id": "DEV-34",
@@ -371,7 +371,7 @@
     "needs_human": true,
     "split": "dev",
     "tags": ["very_short"],
-    "notes": "The ticket is vague but, it says the parcel never came. The reason cannot be guessed whether order is stuck or delivery dispute so, need a human."
+    "notes": "Very short, but the problem is clear: a missing parcel, so orders_and_shipping_updates, high. The ticket does not say whether it shipped or shows as delivered, so a stuck order or disputed delivery cannot be ruled out: when unsure, needs_human."
   },
   {
     "ticket_id": "DEV-35",
@@ -382,7 +382,7 @@
     "needs_human": false,
     "split": "dev",
     "tags": ["angry_simple_question"],
-    "notes": "Customer wants to see old orders which is a feature we already have. A simple how to do instruction would be sufficient so, making this low priority. Sentiment is negative."
+    "notes": "Customer wants to see old orders which is a feature we already have. A simple how to do instruction would be sufficient so, making this low priority. Calling the site garbage is hostile wording, so angry. Tone does not change urgency."
   },
   {
     "ticket_id": "DEV-36",
@@ -404,6 +404,6 @@
     "needs_human": false,
     "split": "dev",
     "tags": [],
-    "notes": "French translation doesn't work. This is going to be tricky for french only speaking customer shopping. "
+    "notes": "The French language option does nothing, so features_broken. It is outside the buying path and the customer says everything else works, so low."
   }
 ]

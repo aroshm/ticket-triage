@@ -333,7 +333,7 @@ I had Claude label 8 invented tickets from the written spec only. We agreed on 3
 - **Why.** The category picks the team, and a broken filter is fixed by whoever fixes broken functions, not display problems. Urgency is business impact: customers who struggle to find products may not buy.
 - **Considered and rejected:** `low` because the customer can still scroll. The same argument would lower broken search, since that customer can also browse.
 - **Priority list.** Buying-path faults keep rank 3. Other faults with a workaround rank with `cosmetic_bugs` in multi-issue tickets.
-- **Risk.** Untested. The model has to judge what is on the buying path. The dev set has no `low` broken-feature ticket, so that side of the rule is not measured.
+- **Risk.** Untested. The model has to judge what is on the buying path. Only one dev ticket (DEV-37) tests the `low` side of the rule.
 
 ### Approved refund not received (2026-11-30)
 
@@ -367,3 +367,32 @@ I had Claude label 8 invented tickets from the written spec only. We agreed on 3
 - **Why.** A standard delay reply does not help if the order never shipped. The model cannot see why it is stuck or move it.
 - **Why narrow.** A trigger for every late delivery would flag a large share of order tickets and weaken the automation. A shipped parcel has tracking the customer and a standard reply can use.
 - **Risk.** Untested. A ticket may not say whether the order shipped. Then "When unsure, set `true`" applies, which may flag more delays than intended.
+
+### Step 2 retrospective: the dataset (2026-11-30)
+
+**What I did**
+
+- Built 37 labeled tickets in `data/tickets.json`: 27 dev and 10 hold-out, with 4 or 5 per category.
+- Covered the hard cases: sarcasm, non-English, very short, an angry simple question, two independent problems, injection (one dev, one hold-out) and a takeover that looks like a login problem.
+- Empty tickets are left to the code tests.
+
+**What surprised me**
+
+- Labeling real examples exposed gaps in a spec I thought was finished: sentiment for worry, order how-to questions, email preferences, order changes, non-blocking broken features, missing refunds, blocked account changes, stuck orders and general company questions.
+- Some of my labels did not follow my own rules, e.g. DEV-33 was a wrong charge that I did not mark `critical`.
+
+**Predictions compared with what happened**
+
+| Prediction | Result |
+| --- | --- |
+| About 3 hostile dev tickets | 1 injection in dev (DEV-13), 2 across both splits. |
+| The rest split evenly between easy and hard | Not measured: I did not tag difficulty. |
+| Same count in each category | Close: 4 or 5 each. |
+| `urgency` is the least certain label, on tickets with 2-3 problems | Half right. Urgency needed the most corrections (e.g. DEV-21, 27, 28, 30, 33, 37), but all except DEV-33 were single-problem tickets. The doubt came from cases my urgency lists did not cover or rules I misapplied. |
+| `orders_and_shipping_updates` and `billing_and_refund` are the hardest to write | Correct: these two were the hardest to write. Deciding the urgency was also hard. |
+
+**What I would do differently**
+
+- Check each label against the written rule, and name that rule in `notes`, before moving to the next ticket.
+- Track the balance of urgency and sentiment while writing, not only category. Across all 37 tickets there are only 3 `medium`, 2 `positive` and 2 `angry`, so scores for those values will rest on very few examples.
+- Use a fixed tag list, and tag difficulty if I want to compare it with a prediction.
