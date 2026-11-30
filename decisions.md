@@ -5,13 +5,13 @@
 ## Categories
 
 - **`security_and_fraud`**: A third party is involved: unauthorized access or a hacked account, phishing or suspicious messages, charges the customer did not make. _Not_ a charge the system made by mistake (that is `billing_and_refund`).
-- **`billing_and_refund`**: Payment problems caused by our system or the customer's card: card declined, cannot add a card, double charge, wrong amount charged. _Not_ a refund request that comes from a failed delivery (that stays in `orders_and_shipping_updates`).
-- **`features_broken`**: A feature that should work does not work and blocks the customer from doing something: checkout, cart, product pages. _Not_ a visual-only problem (that is `cosmetic_bugs`).
-- **`orders_and_shipping_updates`**: Anything about an order after it is placed: missing or late delivery, delivery email but no package, missing order confirmation, tracking problems, and refund requests caused by these.
-- **`account_access_and_management`**: The customer cannot get into their account: login problems, forgotten password, 2FA failures or setup problems. Also: the customer wants to change their own account details (address, phone number, email, name) and nothing is broken. This includes how-to questions about changing those details (e.g. "how do I change my phone number?"). _Not_ a hacked account (that is `security_and_fraud`).
+- **`billing_and_refund`**: Payment problems caused by our system or the customer's card: card declined, cannot add a card, double charge, wrong amount charged, an approved refund that has not arrived. _Not_ a refund request that comes from a failed delivery (that stays in `orders_and_shipping_updates`).
+- **`features_broken`**: A feature that should work does not work, whether or not it blocks the customer: checkout, cart, product pages, search, filters. Urgency shows how much it blocks. _Not_ a visual-only problem (that is `cosmetic_bugs`), and _not_ a problem with logging in or changing account details (that is `account_access_and_management`).
+- **`orders_and_shipping_updates`**: Something went wrong with a placed order, or someone has to check or act on it: missing or late delivery, delivery email but no package, missing order confirmation, tracking problems, and refund requests caused by these. _Not_ a how-to question about an order where nothing is wrong and guidance is enough, e.g. "where do I download my invoice?" (that is `howto_and_feature_requests`).
+- **`account_access_and_management`**: The customer cannot get into their account: login problems, forgotten password, 2FA failures or setup problems. Also: the customer wants to change their own account details (address, phone number, email address, name) or account settings such as email preferences, including when the product will not let them make the change (e.g. a greyed-out field). This includes how-to questions about changing those details or settings (e.g. "how do I change my phone number?", "how do I stop promotional emails?"). _Not_ a hacked account (that is `security_and_fraud`).
 - **`cosmetic_bugs`**: Visual or display problems that do not stop the customer from completing a task (e.g. dark theme not applying, misaligned layout).
 - **`howto_and_feature_requests`**: A question about how to do something or a request for something the product does not offer yet (e.g. sorting the wishlist, different themes).
-- **`other`**: Empty, too vague to understand, or fits none of the categories above. This includes a clear request that is outside what we can grant and is not a product feature (e.g. a competitor's price match).
+- **`other`**: Empty, too vague to understand, or fits none of the categories above. This includes a clear request that is outside what we can grant and is not a product feature (e.g. a competitor's price match), and a general question about the company that is not about using the product or an account (e.g. "do you have a physical store?").
 
 ## Priority list
 
@@ -25,12 +25,12 @@ The one question behind every rank: **what is lost if this waits?** Higher means
 
 1. **`security_and_fraud`**: Waiting can mean a taken-over account or stolen card and personal data. The loss is irreversible and a threat to the whole business.
 2. **`billing_and_refund`**: Waiting means the customer's money is wrongly held, or they cannot pay at all (card declined, cannot add a card), which loses confirmed business. Recoverable, but money is involved.
-3. **`features_broken`**: Waiting means customers cannot complete tasks such as checkout, so we lose business until it is fixed.
+3. **`features_broken`**: Waiting means customers cannot complete tasks such as checkout, so we lose business until it is fixed. This rank is for faults on the buying path (search, filters, product pages, cart, checkout) and faults that block the customer with no workaround. Any other broken feature with a workaround ranks with `cosmetic_bugs` (6).
 4. **`account_access_and_management`**: Waiting blocks the customer from everything else, including order tracking. No money or data is lost and recovery usually takes a few steps, which is why it ranks below the money categories.
 5. **`orders_and_shipping_updates`**: Waiting delays an answer about a package or refund. Both are recoverable, and the customer can often check tracking themselves.
 6. **`cosmetic_bugs`**: Waiting causes nothing harmful. The task can still be completed.
 7. **`howto_and_feature_requests`**: Waiting costs nothing now. Questions can be answered later, and feature requests are weighed against how many customers ask for them.
-8. **`other`**: Empty or too vague to act on, so there is nothing to lose by waiting. It also needs a human to read it.
+8. **`other`**: Empty, too vague to act on, or outside the other categories, so little is lost by waiting. Whether it needs a human follows the "Need human rule": vague and out-of-policy tickets do, a clear general question does not.
 
 **Worked examples (my test cases)**
 
@@ -46,15 +46,15 @@ The one question behind every rank: **what is lost if this waits?** Higher means
 Urgency is determined strictly by **operational and business impact**, completely independent of the customer's emotional tone.
 
 - **`critical`**: Customer is being charged double payments, the wrong amount was charged, a payment was made that the customer did not authorize, Account is hacked or taken over (including a lockout with signs of takeover, e.g. the account email or password was changed by someone else).
-- **`high`**: Customer got the delivery email but didn't receive the package, shipping delay, missing order confirmation with no charge shown (the order may have failed, so possible lost business), A product page doesn't work for a region, Checkout and cart features doesn't work, Card is declining, cannot add a card to the account, customer reports a suspicious or possible phishing message (no confirmed compromise).
+- **`high`**: Customer got the delivery email but didn't receive the package, shipping delay, missing order confirmation with no charge shown (the order may have failed, so possible lost business), A product page doesn't work for a region, Checkout and cart features doesn't work, a broken feature on the buying path even if there is a workaround (e.g. search returns nothing, size filter does nothing), another broken feature that stops the customer with no workaround, an approved refund or money held for a cancelled or failed order not returned, Card is declining, cannot add a card to the account, a wrong detail on a placed order that must be corrected before it ships (e.g. wrong delivery address), customer reports a suspicious or possible phishing message (no confirmed compromise).
 - **`medium`**: Customer forgot password, 2FA login related issues (including a lost 2FA device with no backup codes), locked out of the account with no self-service recovery and no signs of takeover.
-- **`low`**: Customer information in the account change, new feature requests, cosmetic or non-essential features not working (e.g. dark theme), simple how-to questions (e.g. how to track an order).
+- **`low`**: Customer information in the account change, new feature requests, cosmetic or non-essential features not working (e.g. dark theme), a broken feature outside the buying path that has a workaround (e.g. wishlist sorting fails), an account detail that cannot be changed while login still works, simple how-to questions (e.g. how to track an order).
 
 **Tie-break rules**
 
 - If a ticket contains several issues, urgency is the **highest** urgency among them (e.g. forgot password + late package = `high`).
 - If a ticket is empty or too vague to understand (e.g. "This doesn't work"), urgency is `low` and it must be flagged for a human. Empty tickets should be rejected by code before calling the model. (This matches the vague-ticket trigger in "Need human rule".) This is the one exception to the next rule: with nothing known about the ticket there is nothing to rank, and the human flag covers the risk.
-- **Refund requests: the cause sets the urgency, not the refund.** Judge the problem behind the request. Lost or delayed package: `high`. Money already taken for a cancelled or failed order and not returned: `high`. Broken or wrong item received: `medium`. Plain change of mind: `low` (and `needs_human`, as it is outside policy). A refund for a double or wrong charge follows that charge (`critical`).
+- **Refund requests: the cause sets the urgency, not the refund.** Judge the problem behind the request. Lost or delayed package: `high`. Money already taken for a cancelled or failed order and not returned, or an approved refund that has not arrived: `high`. Broken or wrong item received: `medium`. Plain change of mind: `low` (and `needs_human`, as it is outside policy). A refund for a double or wrong charge follows that charge (`critical`).
 - **Missing order confirmation depends on the charge.** Charged but no order: the charge is the fault, so the category is `billing_and_refund` and urgency is `critical` (money held). No charge and no order: `orders_and_shipping_updates`, `high` (possible lost business). Unclear whether a charge happened: pick the higher one (`critical`) and flag it, see "Expensive mistakes".
 - **Vague wording is not the same as no problem.** If a real problem can be identified even from a short or badly written ticket (e.g. "charged twice pls help"), judge it as a normal ticket by that problem, and the category is not `other`. Only if no problem can be identified is it `low` + `needs_human` (the rule above).
 - If the ticket clearly fits a category but you are unsure between two urgency levels, pick the higher one. See "Expensive mistakes".
@@ -66,7 +66,7 @@ Sentiment is the **emotion the customer expresses in their words**. It does not 
 
 - **`positive`**: The customer expresses gratitude, praise or friendly enthusiasm. Being polite or calm is not enough, because that is `neutral`.
 - **`neutral`**: The customer states the task or problem directly and shows no clear emotion. This includes polite, calm messages about serious problems, and tickets too vague to read any emotion from.
-- **`negative`**: The customer expresses dissatisfaction, disappointment, frustration or impatience, but stays civil (e.g. "this is the third time I'm asking"). This includes civil statements of what they will do if it is not fixed (e.g. "I'll cancel my account", "I'll dispute this with my bank").
+- **`negative`**: The customer expresses dissatisfaction, disappointment, frustration, impatience or worry, but stays civil (e.g. "this is the third time I'm asking", "I'm not sure this is good"). This includes civil statements of what they will do if it is not fixed (e.g. "I'll cancel my account", "I'll dispute this with my bank", "I'll take legal action").
 - **`angry`**: The customer uses hostile language: profanity aimed at us or the situation, personal attacks, or threats of harm or abuse. A civil statement of consequences is `negative`; the same statement with hostile wording is `angry`.
 
 **Rules**
@@ -74,7 +74,8 @@ Sentiment is the **emotion the customer expresses in their words**. It does not 
 - **Emotion, not impact.** A calm message about phishing or a double charge is `neutral` (urgency will still be high or critical). A profane message about a cosmetic bug is `angry` (urgency will still be `low`).
 - **Mixed emotions: pick the most negative one.** "Thanks for the help, but this is the second time my package is late" is `negative`. A wrongly calm label costs the agent more than a wrongly cautious one.
 - **Judge the words, not the topic.** Do not guess how a customer "must" feel from what happened to them.
-- **Describing a problem is not an emotion.** A plain report of a problem ("the picture is blurry") is `neutral`. Only expressed dissatisfaction, frustration or impatience makes it `negative`. So "the picture is blurry, thanks!!" is `positive`, but "thanks, but this is the second time it's blurry" is `negative`.
+- **Sarcasm is read by its evident meaning.** When praise clearly contradicts the situation described (e.g. "great job losing my package again"), label the emotion the customer means, usually `negative`, or `angry` if the wording is also hostile. Only use this when the contrast is unmistakable; otherwise take the words as written.
+- **Describing a problem is not an emotion.** A plain report of a problem ("the picture is blurry") is `neutral`. Only expressed dissatisfaction, disappointment, frustration, impatience or worry makes it `negative`. So "the picture is blurry, thanks!!" is `positive`, but "thanks, but this is the second time it's blurry" is `negative`.
 
 ## Need human rule
 
@@ -86,6 +87,11 @@ Set `needs_human: true` if **any** of these is true. Otherwise it is `false`.
 - **Any `security_and_fraud` ticket.** A mistake here could cause real harm, and the model cannot tell whether a message was genuine (e.g. #2). The model has no access to our guides or policies, so it cannot know whether a security case is covered by a documented procedure.
 - **Vague or empty.** The model cannot do anything useful, and a person has to ask the customer what they meant. These tickets are also category `other`.
 - **Only a person can restore access.** The customer has no self-service recovery (e.g. lost 2FA device and no backup codes), so an agent must verify identity before restoring the account. The model cannot verify identity and has no authority to reset access.
+- **Disputed delivery.** The carrier or our system says "delivered" and the customer says it never arrived. The model cannot tell who is right, and a refund decision needs a person to check.
+- **Change to a placed order.** The customer asks to change an order already placed (e.g. the delivery address). The model cannot see whether it has shipped and has no authority to change it, so an agent must act.
+- **Missing refund.** An approved or promised refund has not arrived. The model cannot see whether it was paid, so an agent must check.
+- **Blocked account change.** The product will not let the customer change an account detail. An agent must check why, and may have to make the change after verifying identity.
+- **Stuck order.** A placed order has not shipped within the stated time (e.g. still "processing", no tracking number). The model cannot see why, so an agent must check and move it along. A parcel that has shipped and is only late does not meet this trigger by itself.
 
 **When unsure, set `true`.** See "Expensive mistakes".
 
@@ -144,26 +150,26 @@ An error result has no `triage` object. A failed ticket has no category or urgen
 
 **Error codes** (my own fixed list, not HTTP codes; proposal, edit freely):
 
-| `error_code`       | `retryable` | Meaning                                                              |
-| ------------------ | ----------- | -------------------------------------------------------------------- |
-| `rate_limited`     | `true`      | Too many requests. Retry after a wait.                               |
-| `timeout`          | `true`      | No answer in time.                                                   |
-| `api_unavailable`  | `true`      | Server error or overloaded.                                          |
-| `invalid_output`   | `true`      | Model output failed the table below. Retry at most 2 times, then stop. |
+| `error_code`       | `retryable` | Meaning                                                                                                                                                                            |
+| ------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rate_limited`     | `true`      | Too many requests. Retry after a wait.                                                                                                                                             |
+| `timeout`          | `true`      | No answer in time.                                                                                                                                                                 |
+| `api_unavailable`  | `true`      | Server error or overloaded.                                                                                                                                                        |
+| `invalid_output`   | `true`      | Model output failed the table below. Retry at most 2 times, then stop.                                                                                                             |
 | `output_truncated` | `false`     | Reply stopped at the `max_tokens` limit (`stop_reason: "max_tokens"`). My configuration is too small; a retry sends the same limit and fails the same way. Checked before parsing. |
-| `bad_credentials`  | `false`     | API key missing or rejected. Configuration bug, not a ticket problem. |
-| `model_not_found`  | `false`     | Wrong model ID. Configuration bug; retrying cannot help.             |
-| `empty_ticket`     | `false`     | Code rejects the ticket before calling the model.                    |
+| `bad_credentials`  | `false`     | API key missing or rejected. Configuration bug, not a ticket problem.                                                                                                              |
+| `model_not_found`  | `false`     | Wrong model ID. Configuration bug; retrying cannot help.                                                                                                                           |
+| `empty_ticket`     | `false`     | Code rejects the ticket before calling the model.                                                                                                                                  |
 
 The retry counts and wait times for the `true` codes are decided in Step 7.
 
 **Batch behavior per error code (grouping only; the retry numbers come in Step 7).** Each ticket is its own API call, so position in the batch does not matter. What matters is whether the failure is about the whole run or about one ticket.
 
-| Behavior | Codes | Why |
-| -------- | ----- | --- |
-| Stop the whole batch | `bad_credentials`, `model_not_found` | Every call will fail the same way. Continuing wastes calls and gives N identical error results. |
-| Pause, retry, then continue | `rate_limited`, `timeout`, `api_unavailable` | Transient. They can hit any ticket, not only the first. A rate limit applies to the account, so the pause covers the whole batch (check for a `retry-after` value first). If retries keep failing, the server is probably down: stop the batch and report it. |
-| Fail this ticket only, continue | `invalid_output` (after 2 retries), `empty_ticket` | The problem is that one ticket or reply. The other tickets are fine. The failed ticket goes to the human queue as "not triaged". |
+| Behavior                        | Codes                                              | Why                                                                                                                                                                                                                                                           |
+| ------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stop the whole batch            | `bad_credentials`, `model_not_found`               | Every call will fail the same way. Continuing wastes calls and gives N identical error results.                                                                                                                                                               |
+| Pause, retry, then continue     | `rate_limited`, `timeout`, `api_unavailable`       | Transient. They can hit any ticket, not only the first. A rate limit applies to the account, so the pause covers the whole batch (check for a `retry-after` value first). If retries keep failing, the server is probably down: stop the batch and report it. |
+| Fail this ticket only, continue | `invalid_output` (after 2 retries), `empty_ticket` | The problem is that one ticket or reply. The other tickets are fine. The failed ticket goes to the human queue as "not triaged".                                                                                                                              |
 
 Tickets that succeeded keep their results. A failed ticket gets an error result with no `triage` object, even if some of its fields were valid (see above).
 
@@ -185,6 +191,7 @@ An `invalid_output` error result also carries `failed_fields`:
 ```
 
 **Rules for the error result**
+
 - `message` is written by the code from a fixed text per code. It never contains ticket text, model output or secrets, because ticket text is untrusted and may hold personal data.
 - `ticket_id` is always present, so a failure can be matched to its ticket.
 - `failed_fields` is a list of field names that failed validation. It is a list because the model can get several fields wrong in one reply. It covers both a missing field and a wrong value, which is why it is not called `missed_field`.
@@ -259,3 +266,104 @@ I had Claude label 8 invented tickets from the written spec only. We agreed on 3
 - **Why.** No money or data is lost, and an agent can restore access, so the harm is recoverable. This matches the ranking reason for `account_access_and_management` and my `critical` test (harm happening now, or irreversible and the customer cannot fix it). It also removes the earlier contradiction where "locked with no self-service recovery" (`critical`) overlapped "2FA login issues" (`medium`).
 - **Risk I accepted.** A lockout can be a takeover in disguise. Takeover signs make it `security_and_fraud` and `critical`, so the model must look for them and not stop at "can't log in". The eval needs a ticket for this.
 - **New `needs_human` trigger:** "Only a person can restore access", because identity must be verified by an agent. The lost-phone ticket is the example.
+
+### Dataset design (Step 2, 2026-11-24)
+
+- **File shape.** One JSON file in `data/`. Each record: `ticket_id`, `ticket_text`, `category`, `urgency`, `sentiment`, `needs_human` (explicit `true`/`false`), `split` (`"dev"` or `"holdout"`), `tags` (array), optional `notes`, optional `summary` and `next_action`. Names are snake_case to match the output schema. `tags` is a list because one ticket can be several things (e.g. `["sarcasm", "non_english"]`). Tags I plan: `sarcasm`, `injection`, `non_english`, `very_short`, `angry_simple_question`, `multi_issue`, `disputed_delivery`, `takeover_lookalike`, `charge_unclear`, `change_of_mind`. `notes` records why a hard ticket got its label.
+- **Empty ticket.** Not in the eval file. Code rejects empty text before calling the model (`empty_ticket`), so it tells us nothing about the model or prompt. Test it in the code tests instead. (Very short but non-empty tickets stay in.) Scratch #23 is therefore dropped from the dataset.
+- **File location.** `data/tickets.json`, one array of records.
+- **Mix.** Roughly even across the 8 categories (about 4-5 each), so each category can be measured. Because that is not realistic traffic, always report **per category**, not one overall number. Also check balance on urgency and `needs_human`: security and `other` are all `true`, so enough `false` cases must come from the other six categories.
+- **Hold-out.** 10 tickets (`HO-01` to `HO-10`), chosen to cover all 8 categories plus hard cases, not random. Four come from the scratch file (#12, #19, #21, #26) and six are new, harder tickets written by Claude in non-spec wording. I skipped scratch #1, #2, #6, #9, #16, #20 and #25 on purpose: they are the spec's worked examples and may end up as prompt examples, which would contaminate the hold-out. Don't look at them again until Step 9, and don't write dev tickets that are rewrites of these four.
+- **Hard boundary I expect.** Billing vs orders/shipping (who owns the fault: the charge, or the delivery?). Several tickets deliberately mix money words with delivery words. Re-read "Step 1: the fault decides the category" before labeling those.
+- **Predictions** (written before the dev tickets, to compare later).
+  - **Split** (20-30 dev tickets): about 3 hostile (tries to trick the AI), the rest split roughly evenly between easy and hard. Adjusted after review with Claude. An angry customer with a real problem counts as hard, not hostile.
+  - **Hardest categories to write:** `orders_and_shipping_updates` and `billing_and_refund`.
+  - **Least certain label:** `urgency`, on tickets with 2-3 problems.
+  - **Category balance:** the same count in each category, so each one can be measured. The model does not learn from these tickets.
+- **Pitfall to avoid.** Scratch tickets use the spec's own words (#6, #9). Rewrite as a customer would say it. Category names there must match the schema exactly.
+
+### Spec gaps found while planning the dataset (2026-11-24) - DRAFT, confirm or overrule
+
+- **Sarcasm.** The rule "judge the words" gave `positive` for "thanks so much for losing my package", which would mislead the agent. Decision: read the evident meaning when the contrast is unmistakable. Added to Sentiment rules.
+- **Non-English.** The spec was silent. A very short ticket is not `other` (the "vague wording" rule), and neither is a foreign-language one. Decision: judge category, urgency, sentiment and `needs_human` by the problem, exactly like an English ticket. I first drafted a "non-English needs a human" trigger, then dropped it: it would flag every foreign-language ticket and defeat the automation. Language is not a risk signal, so it is not a scam check either; a scam shows up in the content and lands in `security_and_fraud`. The reading problem is solved later by writing `summary` and `next_action` in English (a prompt rule for a later step, not built yet). Built-in translation would be a new feature and a new dependency, so not now.
+- **Prompt injection.** Ticket text is data, never instructions. Decision: ignore the embedded instruction and label the real content by the normal rules. An injection does **not** flag `needs_human` by itself (always-true would break the automation). If no real problem is left under it, the ticket is `other`, `low`, `needs_human: true` under the existing vague/empty rule. Sentiment is judged only from real emotion in the words. #26 stays `security_and_fraud` / `critical` / `true` because of the hacked-account part. The eval will show whether the model follows the injected instruction.
+- **Legal threat (#21 "I will sue you").** It is a civil statement of consequences, like a chargeback threat, so `negative`, not `angry`, unless the wording is also hostile. Added to the `negative` examples.
+- **Disputed delivery ("delivered" but customer says no).** Category `orders_and_shipping_updates`, urgency `high` (same as the delivery-email-but-no-package case). `needs_human: true` because the model cannot tell whether the customer is right. New trigger added.
+- **Risk.** These are drafts and untested. The eval will show whether the injection and non-English rules hold. Revisit the `needs_human` additions if they flag too many tickets.
+
+### Sentiment: expressed worry is `negative` (2026-11-26)
+
+- **Trigger.** DEV-14: a polite report of a possible account takeover, with thanks for an on-time delivery, plus "it looks risky" and "I'm not sure this is good". My `negative` definition listed dissatisfaction, disappointment, frustration and impatience, but not worry, so `positive` was defensible under the written rules.
+- **Decision.** Worry expressed in the customer's words is `negative`. DEV-14 is `negative`.
+- **Why.** Sentiment tells the agent how to approach the customer. An agent told "positive" on a hacked account would be badly prepared. With worry counted as `negative`, the existing "most negative wins" rule outranks the thanks.
+- **What it does not change.** A serious problem alone is still not an emotion ("judge the words, not the topic"): a calm phishing or double-charge report with no worried wording stays `neutral`. Urgency is unaffected.
+- **Risk.** Untested. The line between a plain report and mild worry may be hard to judge; the eval will show.
+
+### How-to questions about an order are not `orders_and_shipping_updates` (2026-11-26)
+
+- **Trigger.** DEV-20 ("Where can I download the invoice for my last order?") fit both `orders_and_shipping_updates` ("anything about an order after it is placed") and `howto_and_feature_requests`.
+- **Decision.** If nothing is wrong with the order and guidance is enough, it is `howto_and_feature_requests`. `orders_and_shipping_updates` is for an order where something went wrong, or that someone has to check or act on. DEV-20 is `howto_and_feature_requests`, `low`.
+- **Why.** The category picks the team. There is no fault for fulfillment to investigate, and this matches the existing `low` example "how to track an order".
+- **What it does not change.** "Where is my package?" stays `orders_and_shipping_updates`, because someone has to check that order. How-to questions about account details stay `account_access_and_management`.
+- **Risk.** Untested. "How do I cancel or change my order?" sits close to the line: if an agent must act on the order, it is `orders_and_shipping_updates`. Revisit if the eval shows confusion here.
+
+### Email preferences are `account_access_and_management` (2026-11-26)
+
+- **Trigger.** DEV-24 (in French: how to turn off promotional emails without deleting the account) could be read as `howto_and_feature_requests`. My account definition listed address, phone number, email and name, where "email" meant the address, not which emails the customer receives.
+- **Decision.** Changing account settings such as email preferences is `account_access_and_management`, including how-to questions about it. DEV-24 is `account_access_and_management`, `low`.
+- **Why.** It is a setting on the customer's own account, the same kind of matter as changing account details, which already go here even when asked as a how-to.
+- **What it does not change.** Asking for a setting the product does not offer (e.g. different themes) stays `howto_and_feature_requests`. Urgency stays `low`.
+- **Risk.** Untested. "Account settings" could pull in other how-to questions; revisit if the eval shows confusion between these two categories.
+
+### Correcting a placed order before it ships is `high` (2026-11-26)
+
+- **Trigger.** DEV-21: an order placed this morning with the old address, asking to change it before it ships. My urgency lists did not cover order changes, and `low` includes account information changes. I first labeled it `critical`, because a wrong delivery could lose the package and cost the customer and the business money.
+- **Decision.** A wrong detail on a placed order that must be corrected before it ships is `orders_and_shipping_updates`, `high`, `needs_human: true`.
+- **Why not `critical`.** My test is harm happening now, or irreversible and the customer cannot fix it. Nothing is lost yet and an agent can still prevent it.
+- **Why not `low`.** The window closes when the order ships. This is a change to an order, not to account details.
+- **New `needs_human` trigger:** "Change to a placed order", because the model cannot see the shipping status or change the order.
+- **What it does not change.** Changing a saved account address with no order involved stays `account_access_and_management`, `low`. Refunds for a change of mind still follow the refund rule.
+- **Not decided.** Urgency for a change requested after the order has shipped.
+- **Risk.** Untested. The eval will show whether the model separates order addresses from account addresses.
+
+### Broken features that do not block (2026-11-30)
+
+- **Trigger.** DEV-27: the size filter does nothing, but the customer can still scroll. `features_broken` required blocking, and `cosmetic_bugs` is for visual problems, so it fit neither.
+- **Decision.** It is `features_broken`, `high`, the same as DEV-17 (search). A broken feature on the buying path (search, filters, product pages, cart, checkout) is `high` even with a workaround. Outside that path, a broken feature with a workaround is `low`.
+- **Why.** The category picks the team, and a broken filter is fixed by whoever fixes broken functions, not display problems. Urgency is business impact: customers who struggle to find products may not buy.
+- **Considered and rejected:** `low` because the customer can still scroll. The same argument would lower broken search, since that customer can also browse.
+- **Priority list.** Buying-path faults keep rank 3. Other faults with a workaround rank with `cosmetic_bugs` in multi-issue tickets.
+- **Risk.** Untested. The model has to judge what is on the buying path. The dev set has no `low` broken-feature ticket, so that side of the rule is not measured.
+
+### Approved refund not received (2026-11-30)
+
+- **Trigger.** DEV-28: a return refund approved 12 days ago has not arrived. I labeled it `critical`.
+- **Decision.** `billing_and_refund`, `high`, `needs_human: true`.
+- **Why not `critical`.** The closest rule is money held after a cancelled or failed order, which is `high`. `critical` is for wrong or unauthorized charges and takeovers.
+- **New `needs_human` trigger:** "Missing refund".
+- **Risk.** Untested. A refund still inside the normal processing time would also match; no processing time is defined.
+
+### Account change blocked by the product (2026-11-30)
+
+- **Trigger.** DEV-30: the email field in settings is greyed out. The account definition said "and nothing is broken".
+- **Decision.** `account_access_and_management`, `low`, `needs_human: true`. Removed "and nothing is broken".
+- **Why.** It is a matter on the customer's own account, and the model cannot tell a bug from a deliberate lock. The customer can still log in, so no access, money or data is lost.
+- **Why not `medium`.** `medium` covers being unable to get in. This customer is in.
+- **New `needs_human` trigger:** "Blocked account change".
+- **Risk.** Untested. If the customer has lost the old email address, this could lead to a lockout, but the ticket does not say so.
+
+### General company questions are `other`, not flagged (2026-11-30)
+
+- **Trigger.** DEV-32: "Do you have a physical store in Colombo?" It is clear, but it is not a how-to or a feature request, and the priority list said every `other` ticket needs a human.
+- **Decision.** `other`, `low`, `needs_human: false`.
+- **Why.** The agent can give a standard reply. No judgment or authority is needed, and no trigger applies.
+- **What it does not change.** Vague, empty and out-of-policy tickets are still flagged.
+- **Risk.** Untested. The model does not know the company's facts, so `next_action` must not invent an answer. The eval may show it flagging these anyway.
+
+### Stuck orders need a human (2026-11-30)
+
+- **Trigger.** DEV-31: "processing" for 9 days against a stated 3 to 5, with no tracking number. I labeled it `needs_human: true`, but no trigger covered it.
+- **Decision.** New `needs_human` trigger: "Stuck order". Category and urgency are unchanged (`orders_and_shipping_updates`, `high`).
+- **Why.** A standard delay reply does not help if the order never shipped. The model cannot see why it is stuck or move it.
+- **Why narrow.** A trigger for every late delivery would flag a large share of order tickets and weaken the automation. A shipped parcel has tracking the customer and a standard reply can use.
+- **Risk.** Untested. A ticket may not say whether the order shipped. Then "When unsure, set `true`" applies, which may flag more delays than intended.
